@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The size zero partition is empty and appears in the enumeration. The perimeter test governs whether its weight is included.",
+      "clause": "partition-domain",
+      "conclusion": "The size is bounded by the product of the maximum and the part count, hence by the square of the index. The finite range includes that endpoint.",
+      "definitions": "A weakly decreasing finite list of positive parts is canonically equivalent to its multiset of parts.",
+      "dependencies": "The finite type of natural partitions of a fixed size enumerates each positive-part multiset with that total once.",
+      "hypotheses": "For a nonempty partition of the specified perimeter, both the largest part and the part count are at most the index.",
+      "nonvacuity": "For every positive index the one-part partition of that value qualifies and lies within the size bound.",
+      "quantifiers": "Every partition of the specified perimeter is included exactly once through its unique natural size.",
+      "scope_and_credit": "This covers the partition domain from Section Two of the original paper for its exact-perimeter statistic.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty partition and the singleton with part one both have perimeter one by the explicit definition.",
+      "clause": "perimeter",
+      "conclusion": "Perimeter is largest part plus part count minus one for a nonempty partition and one for the empty partition.",
+      "definitions": "The supremum of distinct part values gives the maximum. The multiset cardinality counts all parts, including repeats.",
+      "dependencies": "The size parameter distinguishes the empty partition and the multiset support preserves the maximum.",
+      "hypotheses": "A positive-size partition has a positive maximum and at least one part, so natural subtraction implements the ordinary formula.",
+      "nonvacuity": "Every positive perimeter is attained by the partition with one part equal to that perimeter.",
+      "quantifiers": "The perimeter test applies to every partition in the finite size enumeration.",
+      "scope_and_credit": "The empty case follows the explicit convention on page four, which also specifies the perimeter of the singleton with part one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty partition has no factors, so the zero-index branch supplies no factor to its supernorm.",
+      "clause": "prime-index",
+      "conclusion": "The first prime is two and the convention gives one at index zero, as in the paper.",
+      "definitions": "Natural enumeration starts at zero. Subtracting one from a positive part value selects the corresponding one-based prime.",
+      "dependencies": "Mathlib enumerates natural primes in increasing order using the natural-index enumeration operator.",
+      "hypotheses": "Actual partition parts are positive. The zero branch expresses the source convention for the index function.",
+      "nonvacuity": "Every admissible part value is assigned a positive prime. The part one is assigned the prime two.",
+      "quantifiers": "Prime indexing is defined for every natural part value, including the convention at zero.",
+      "scope_and_credit": "The positive prime order and zero-index convention come from Section Two subsection Two of the original paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty product is one and gives the empty partition reciprocal weight one at perimeter one.",
+      "clause": "supernorm",
+      "conclusion": "The included summand is the real reciprocal of the product prescribed for the supernorm.",
+      "definitions": "Multiset mapping assigns a prime to each occurrence, and the multiset product multiplies all of those factors.",
+      "dependencies": "The product uses the multiset of parts directly and the real reciprocal follows the natural product.",
+      "hypotheses": "Every actual part gives a positive prime, so the natural product casts to a nonzero real denominator.",
+      "nonvacuity": "Repeated parts contribute separately. The partition with two parts equal to two has supernorm nine.",
+      "quantifiers": "The supernorm product has one factor for every occurrence of every part of the partition.",
+      "scope_and_credit": "The product and empty value come from page five. The reciprocal is the weight in Equation Three point Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At perimeter zero all contributions vanish. At perimeter one the two contributions are one and one half.",
+      "clause": "fixed-perimeter-weight",
+      "conclusion": "The nonzero contributions give the complete fixed-perimeter sum of Equation Three point Two.",
+      "definitions": "A partition contributes its reciprocal supernorm exactly when its perimeter equals the index.",
+      "dependencies": "Exact equality and the unique size of each partition exclude extra terms and duplicates.",
+      "hypotheses": "The size bound follows from the perimeter formula and positive parts and covers every eligible partition.",
+      "nonvacuity": "At each positive perimeter the one-part partition contributes a strictly positive term.",
+      "quantifiers": "For each natural index the nested sum tests every partition in the bounded size enumeration.",
+      "scope_and_credit": "Equation Three point Two uses exact perimeter. The cumulative statistic of Equation Three point Five uses an upper bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Perimeters zero and one contribute finite initial values and have no effect on the at-top limit.",
+      "clause": "pointwise-asymptotic",
+      "conclusion": "Dividing the scaled limit by the positive constant gives the asymptotic ratio tending to one. Multiplying by the constant gives the converse.",
+      "definitions": "The at-top filter expresses eventual natural indices. Real neighborhoods express convergence in absolute error.",
+      "dependencies": "The analytic ingredients in the target are the real exponential, the Euler–Mascheroni constant and the indicated filters.",
+      "hypotheses": "The perimeter index is eventually positive and the exponential of the Euler–Mascheroni constant is strictly positive.",
+      "nonvacuity": "The natural numbers are unbounded and the normalization divides by a positive constant for every sufficiently large index.",
+      "quantifiers": "For every positive real tolerance there is a natural threshold beyond which every natural index satisfies the error bound.",
+      "scope_and_credit": "This is the positive assertion of Lagarias and Sun’s original Conjecture Three point Six. The registered team proof concerns their exact-size conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "14de232bedd702d7a48e0258590ed923884fa0a46526a233b12fe3d7087829be",
+  "repository": "lean4human/L4H-20261211-215819-8A31-LagariasSunConjectureOnReciprocalSupernormSumsByPerimeter",
+  "reviewer_operation": "site-review-lZG6RBuKszxqyGovihVnys8M3r-WfeYXQ4FvS1wQC_E",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The review covers the whole statement of Conjecture Three point Six and its definitions in the original version. It accounts for the partition domain, perimeter including the empty case, prime indexing, supernorm multiplicities, the exact-perimeter sum and the equivalence of the scaled limit to the asymptotic ratio. Both language versions preserve the quantifiers and conclusion.",
+  "source_digest": "739720f8e3fa900533cf8ac3a5477bc372612547a7439c53ea1022e82e5ae8ba",
+  "target_id": "proposition"
+}

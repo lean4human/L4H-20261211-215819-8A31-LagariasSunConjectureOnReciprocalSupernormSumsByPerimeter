@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A partition $\\lambda=(\\lambda_1,\\ldots,\\lambda_r)$ is a finite weakly decreasing list of positive integers.",
+      "id": "partition-domain",
+      "lean_fragment": "    (Finset.range (n * n + 1)).sum fun m =>\n      Finset.univ.sum fun p : m.Partition =>\n        let perimeter :=\n          if m = 0 then 1 else p.parts.toFinset.sup id + p.parts.card - 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $r\\ge 1$ its perimeter is $\\operatorname{per}(\\lambda)=\\lambda_1+r-1$. The empty partition has $\\operatorname{per}(\\varnothing)=1$.",
+      "id": "perimeter",
+      "lean_fragment": "      Finset.univ.sum fun p : m.Partition =>\n        let perimeter :=\n          if m = 0 then 1 else p.parts.toFinset.sup id + p.parts.card - 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $p_k$ be the $k$-th prime in increasing order for $k\\ge 1$, with $p_1=2$ and the convention $p_0=1$.",
+      "id": "prime-index",
+      "lean_fragment": "  let partPrime (k : ℕ) : ℕ :=\n    if k = 0 then 1 else Nat.nth Nat.Prime (k - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the supernorm by\n$$\n\\widehat N(\\lambda)=\\prod_{i=1}^{r}p_{\\lambda_i}.\n$$\nEach occurrence of a part contributes its own factor, and the empty product is one.",
+      "id": "supernorm",
+      "lean_fragment": "          let supernorm := (p.parts.map partPrime).prod\n          1 / (supernorm : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $n\\in\\mathbb N$, let\n$$\n\\widehat W_{\\mathrm{per}}(n)=\n\\sum_{\\lambda:\\,\\operatorname{per}(\\lambda)=n}\\frac{1}{\\widehat N(\\lambda)},\n$$\nwhere the sum ranges over all partitions of perimeter exactly $n$.",
+      "id": "fixed-perimeter-weight",
+      "lean_fragment": "    (Finset.range (n * n + 1)).sum fun m =>\n      Finset.univ.sum fun p : m.Partition =>\n        let perimeter :=\n          if m = 0 then 1 else p.parts.toFinset.sup id + p.parts.card - 1\n        if perimeter = n then\n          let supernorm := (p.parts.map partPrime).prod\n          1 / (supernorm : ℝ)\n        else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove the conjectured asymptotic\n$$\n\\widehat W_{\\mathrm{per}}(n)\\sim \\frac{e^\\gamma}{n}\n\\qquad (n\\to\\infty,\\ n\\in\\mathbb N).\n$$\nEquivalently, for every real $\\varepsilon>0$ there is an $N\\in\\mathbb N$ such that every $n\\in\\mathbb N$ with $n\\ge N$ satisfies\n$$\n\\bigl|n\\,\\widehat W_{\\mathrm{per}}(n)-e^\\gamma\\bigr|<\\varepsilon.\n$$",
+      "id": "pointwise-asymptotic",
+      "lean_fragment": "  Filter.Tendsto (fun n : ℕ => (n : ℝ) * perimeterWeight n)\n    Filter.atTop (nhds (Real.exp Real.eulerMascheroniConstant))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-38959e09f8b1a04656c293fe4cc2450853148020",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the original conjecture as a real limit along the natural numbers. A finite enumeration by size covers every partition of the specified perimeter and retains every part occurrence in the supernorm.",
+      "credit": "Jeffrey C. Lagarias and Chenyang Sun proposed the fixed-perimeter conjecture in the first arXiv version of Asymptotics of Reciprocal Supernorm Partition Statistics in August 2023. The cumulative estimates are also theirs.",
+      "motivation": "The paper estimates cumulative reciprocal supernorm sums and asks whether the Euler–Mascheroni constant also determines the leading term for partitions of each exact perimeter.",
+      "statement": "For $n\\in\\mathbb N$, let\n$$\n\\widehat W_{\\mathrm{per}}(n)=\n\\sum_{\\lambda:\\,\\operatorname{per}(\\lambda)=n}\\frac{1}{\\widehat N(\\lambda)},\n$$\nwhere the sum ranges over all partitions of perimeter exactly $n$. Prove the conjectured asymptotic\n$$\n\\widehat W_{\\mathrm{per}}(n)\\sim \\frac{e^\\gamma}{n}\n\\qquad (n\\to\\infty,\\ n\\in\\mathbb N).\n$$\nEquivalently, for every real $\\varepsilon>0$ there is an $N\\in\\mathbb N$ such that every $n\\in\\mathbb N$ with $n\\ge N$ satisfies\n$$\n\\bigl|n\\,\\widehat W_{\\mathrm{per}}(n)-e^\\gamma\\bigr|<\\varepsilon.\n$$",
+      "title": "Lagarias–Sun conjecture on reciprocal supernorm sums at fixed perimeter"
+    },
+    "zh": {
+      "contribution": "Lean 将原猜想写成自然数指标上的实数极限。按大小作有限枚举可覆盖指定周长的全部分拆，计算超范数时保留各部件的出现次数。",
+      "credit": "Jeffrey C. Lagarias 和 Chenyang Sun 在二〇二三年八月发表的预印本第一版中提出固定周长猜想，并在同一版本证明了累积估计。",
+      "motivation": "论文估计了按周长累积的倒数超范数和，并进一步询问欧拉–马歇罗尼常数是否也决定每个精确周长的逐点首项。",
+      "statement": "对 $n\\in\\mathbb N$，令\n$$\n\\widehat W_{\\mathrm{per}}(n)=\n\\sum_{\\lambda:\\,\\operatorname{per}(\\lambda)=n}\\frac{1}{\\widehat N(\\lambda)},\n$$\n其中求和遍历周长恰为 $n$ 的全部分拆。证明猜想中的渐近式\n$$\n\\widehat W_{\\mathrm{per}}(n)\\sim \\frac{e^\\gamma}{n}\n\\qquad (n\\to\\infty,\\ n\\in\\mathbb N).\n$$\n等价地，对任意实数 $\\varepsilon>0$，存在 $N\\in\\mathbb N$，使得每个满足 $n\\ge N$ 的 $n\\in\\mathbb N$ 都有\n$$\n\\bigl|n\\,\\widehat W_{\\mathrm{per}}(n)-e^\\gamma\\bigr|<\\varepsilon.\n$$",
+      "title": "固定周长分拆的倒数超范数和猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-215819-8A31-LagariasSunConjectureOnReciprocalSupernormSumsByPerimeter",
+  "review_scope": {
+    "boundary_cases": "The empty partition has perimeter one and supernorm one. The singleton with part one also has perimeter one and contributes one half. Perimeter zero has no partitions.",
+    "correspondence": {
+      "conclusion": "The pointwise reciprocal supernorm sum is asymptotic to the exponential of the Euler–Mascheroni constant divided by the perimeter index.",
+      "correspondence": "Each qualifying partition has size bounded by the square of the perimeter, so the finite enumeration covers every summand exactly once. The scaled limit is equivalent to the asserted asymptotic ratio.",
+      "definitions": "Section Two gives finite positive-part partitions, the empty-perimeter convention and supernorm with multiplicities. Equation Three point Two defines the exact-perimeter sum.",
+      "hypotheses": "The index ranges over all natural numbers and tends to infinity. The conjecture imposes no conditions on the weights or further parameters.",
+      "reviewer": "site-review-lZG6RBuKszxqyGovihVnys8M3r-WfeYXQ4FvS1wQC_E",
+      "scope": "The target covers the full positive assertion of the original exact-perimeter conjecture. The paper treats exact size and cumulative perimeter in separate statements.",
+      "source_statement": "Lagarias and Sun, first arXiv version, Section Three subsection Three, page eleven, Conjecture Three point Six and Equation Three point Seventeen."
+    },
+    "dependencies": "Mathlib supplies finite natural partitions, multiset operations, enumeration of primes, real arithmetic and the Euler–Mascheroni constant. The statement adds no proof premise.",
+    "domains": "Natural numbers index the sum and the limit. Parts and their prime product are natural numbers, and reciprocal weights and the scaled limit are real.",
+    "nonvacuity": "Every positive perimeter occurs for a one-part partition, with strictly positive reciprocal supernorm. The natural-number index tends to infinity and the limiting constant is positive.",
+    "preparer": "site-publication-38959e09f8b1a04656c293fe4cc2450853148020",
+    "reviewer": "site-review-lZG6RBuKszxqyGovihVnys8M3r-WfeYXQ4FvS1wQC_E",
+    "source_sha256": "739720f8e3fa900533cf8ac3a5477bc372612547a7439c53ea1022e82e5ae8ba",
+    "target_digest": "210ba409dd06d7dc746c56fba0b565469d761e6ea16e6222841820d64be49e7d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jeffrey C. Lagarias",
+      "Chenyang Sun"
+    ],
+    "locator": "Section Three, subsection Three, printed page eleven, Conjecture Three dot Six and Equation Three dot Seventeen. Section Three, subsection One, printed page six, Equation Three dot Two defines the sum. Section Two, subsections One and Two, printed pages four and five, define perimeter and supernorm.",
+    "path": "README.md",
+    "prior_credit": "Jeffrey C. Lagarias and Chenyang Sun posed the fixed-perimeter conjecture in the first arXiv version of their paper.",
+    "revision": "38959e09f8b1a04656c293fe4cc2450853148020",
+    "sha256": "739720f8e3fa900533cf8ac3a5477bc372612547a7439c53ea1022e82e5ae8ba"
+  },
+  "source_digest": "739720f8e3fa900533cf8ac3a5477bc372612547a7439c53ea1022e82e5ae8ba",
+  "sources": {
+    "README.md": {
+      "sha256": "739720f8e3fa900533cf8ac3a5477bc372612547a7439c53ea1022e82e5ae8ba"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let partPrime (k : ℕ) : ℕ :=\n    if k = 0 then 1 else Nat.nth Nat.Prime (k - 1)\n  let perimeterWeight (n : ℕ) : ℝ :=\n    (Finset.range (n * n + 1)).sum fun m =>\n      Finset.univ.sum fun p : m.Partition =>\n        let perimeter :=\n          if m = 0 then 1 else p.parts.toFinset.sup id + p.parts.card - 1\n        if perimeter = n then\n          let supernorm := (p.parts.map partPrime).prod\n          1 / (supernorm : ℝ)\n        else 0\n  Filter.Tendsto (fun n : ℕ => (n : ℝ) * perimeterWeight n)\n    Filter.atTop (nhds (Real.exp Real.eulerMascheroniConstant))\n",
+    "state": "preparing",
+    "target_digest": "210ba409dd06d7dc746c56fba0b565469d761e6ea16e6222841820d64be49e7d"
+  },
+  "target_id": "proposition"
+}
