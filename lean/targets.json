@@ -24,6 +24,30 @@
           "value": "这一猜想给出每个固定周长下分拆倒数超范数和的渐近首项，并指出首项常数是欧拉–马歇罗尼常数的指数。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty partition has perimeter one and supernorm one. The singleton with part one also has perimeter one and contributes one half. Perimeter zero has no partitions.",
+        "correspondence": {
+          "conclusion": "The pointwise reciprocal supernorm sum is asymptotic to the exponential of the Euler–Mascheroni constant divided by the perimeter index.",
+          "correspondence": "Each qualifying partition has size bounded by the square of the perimeter, so the finite enumeration covers every summand exactly once. The scaled limit is equivalent to the asserted asymptotic ratio.",
+          "definitions": "Section Two gives finite positive-part partitions, the empty-perimeter convention and supernorm with multiplicities. Equation Three point Two defines the exact-perimeter sum.",
+          "hypotheses": "The index ranges over all natural numbers and tends to infinity. The conjecture imposes no conditions on the weights or further parameters.",
+          "reviewer": "site-review-lZG6RBuKszxqyGovihVnys8M3r-WfeYXQ4FvS1wQC_E",
+          "scope": "The target covers the full positive assertion of the original exact-perimeter conjecture. The paper treats exact size and cumulative perimeter in separate statements.",
+          "source_statement": "Lagarias and Sun, first arXiv version, Section Three subsection Three, page eleven, Conjecture Three point Six and Equation Three point Seventeen."
+        },
+        "dependencies": "Mathlib supplies finite natural partitions, multiset operations, enumeration of primes, real arithmetic and the Euler–Mascheroni constant. The statement adds no proof premise.",
+        "domains": "Natural numbers index the sum and the limit. Parts and their prime product are natural numbers, and reciprocal weights and the scaled limit are real.",
+        "evidence": {
+          "audit_sha256": "105d3b5b1cc0ed35b935bbf238832cf7765ec80691d5285ccd8c7b72b45f152f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "14de232bedd702d7a48e0258590ed923884fa0a46526a233b12fe3d7087829be"
+        },
+        "nonvacuity": "Every positive perimeter occurs for a one-part partition, with strictly positive reciprocal supernorm. The natural-number index tends to infinity and the limiting constant is positive.",
+        "preparer": "site-publication-38959e09f8b1a04656c293fe4cc2450853148020",
+        "reviewer": "site-review-lZG6RBuKszxqyGovihVnys8M3r-WfeYXQ4FvS1wQC_E",
+        "source_sha256": "739720f8e3fa900533cf8ac3a5477bc372612547a7439c53ea1022e82e5ae8ba",
+        "target_digest": "210ba409dd06d7dc746c56fba0b565469d761e6ea16e6222841820d64be49e7d"
+      },
       "source": {
         "authors": [
           "Jeffrey C. Lagarias",
@@ -35,7 +59,7 @@
         "revision": "38959e09f8b1a04656c293fe4cc2450853148020",
         "sha256": "739720f8e3fa900533cf8ac3a5477bc372612547a7439c53ea1022e82e5ae8ba"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "210ba409dd06d7dc746c56fba0b565469d761e6ea16e6222841820d64be49e7d"
     }
   }
