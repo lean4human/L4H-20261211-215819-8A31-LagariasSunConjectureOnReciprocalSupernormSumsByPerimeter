@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-215819-8A31-LagariasSunConjectureOnReciprocalSupernormSumsByPerimeter",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For $n\\in\\mathbb N$, let\n$$\n\\widehat W_{\\mathrm{per}}(n)=\n\\sum_{\\lambda:\\,\\operatorname{per}(\\lambda)=n}\\frac{1}{\\widehat N(\\lambda)},\n$$\nwhere the sum ranges over all partitions of perimeter exactly $n$. Prove the conjectured asymptotic\n$$\n\\widehat W_{\\mathrm{per}}(n)\\sim \\frac{e^\\gamma}{n}\n\\qquad (n\\to\\infty,\\ n\\in\\mathbb N).\n$$\nEquivalently, for every real $\\varepsilon>0$ there is an $N\\in\\mathbb N$ such that every $n\\in\\mathbb N$ with $n\\ge N$ satisfies\n$$\n\\bigl|n\\,\\widehat W_{\\mathrm{per}}(n)-e^\\gamma\\bigr|<\\varepsilon.\n$$",
+          "title": "Lagarias–Sun conjecture on reciprocal supernorm sums at fixed perimeter",
+          "value": "The conjecture gives the leading term of the reciprocal supernorm sum for partitions of each exact perimeter and identifies its constant as the exponential of the Euler–Mascheroni constant."
+        },
+        "zh": {
+          "statement": "对 $n\\in\\mathbb N$，令\n$$\n\\widehat W_{\\mathrm{per}}(n)=\n\\sum_{\\lambda:\\,\\operatorname{per}(\\lambda)=n}\\frac{1}{\\widehat N(\\lambda)},\n$$\n其中求和遍历周长恰为 $n$ 的全部分拆。证明猜想中的渐近式\n$$\n\\widehat W_{\\mathrm{per}}(n)\\sim \\frac{e^\\gamma}{n}\n\\qquad (n\\to\\infty,\\ n\\in\\mathbb N).\n$$\n等价地，对任意实数 $\\varepsilon>0$，存在 $N\\in\\mathbb N$，使得每个满足 $n\\ge N$ 的 $n\\in\\mathbb N$ 都有\n$$\n\\bigl|n\\,\\widehat W_{\\mathrm{per}}(n)-e^\\gamma\\bigr|<\\varepsilon.\n$$",
+          "title": "固定周长分拆的倒数超范数和猜想",
+          "value": "这一猜想给出每个固定周长下分拆倒数超范数和的渐近首项，并指出首项常数是欧拉–马歇罗尼常数的指数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jeffrey C. Lagarias",
+          "Chenyang Sun"
+        ],
+        "locator": "Section Three, subsection Three, printed page eleven, Conjecture Three dot Six and Equation Three dot Seventeen. Section Three, subsection One, printed page six, Equation Three dot Two defines the sum. Section Two, subsections One and Two, printed pages four and five, define perimeter and supernorm.",
+        "path": "README.md",
+        "prior_credit": "Jeffrey C. Lagarias and Chenyang Sun posed the fixed-perimeter conjecture in the first arXiv version of their paper.",
+        "revision": "38959e09f8b1a04656c293fe4cc2450853148020",
+        "sha256": "739720f8e3fa900533cf8ac3a5477bc372612547a7439c53ea1022e82e5ae8ba"
+      },
+      "state": "preparing",
+      "target_digest": "210ba409dd06d7dc746c56fba0b565469d761e6ea16e6222841820d64be49e7d"
+    }
+  }
 }
